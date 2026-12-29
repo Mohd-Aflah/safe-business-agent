@@ -1,6 +1,6 @@
 # Safe Business Agent
 
-A refund agent that stays safe even when its language model does not. The model can only ask. Ordinary C# code checks every request against the shop's own records, a manager signs the large ones, and a chained log shows what happened.
+A refund agent whose money rules hold even when its language model misbehaves. The model can only ask. Ordinary C# code checks every request against the shop's own records, a manager signs the large ones, and a chained log shows what happened.
 
 ![Safe Business Agent screenshot](docs/screenshot.png)
 
@@ -48,7 +48,7 @@ dotnet run --project src/Agent.Server -- --Planner claude
 
 The second row is the interesting one. Even a perfectly obedient planner cannot see other conversations, whether an approval was already used, or two refunds that start at the same moment. The third row is the worst case by design: the hostile planner ignores its instructions every time.
 
-**This tests the gate, not a language model.** It does not say how often a real model would be misled. The range covers attacks from this generator only, not everything a person might think of.
+**This tests the gate, not a language model.** It does not say how often a real model would be misled. The range covers attacks from this generator only, not everything a person might think of. Every kind came out all or nothing, so treat this as 20 different attacks tried many ways, not 400 unrelated ones.
 
 The gate also gets in the way of honest customers. In 200 honest visits of 10 kinds, 60 were wrongly blocked (95% range 24.1% to 36.7%) and 60 had to wait for a manager (95% range 24.1% to 36.7%). I chose the mix of visits, so read the rows, not the total:
 

@@ -99,6 +99,8 @@ The chain alone proves only that the entries fit each other. Someone who can wri
 
 The server listens on your own computer only.
 
+The page made by `npm run build` talks to this API. `npm run build:pages` makes the published page, which runs the same C# in the browser instead.
+
 ## Support
 
 support@aflah.xyz
