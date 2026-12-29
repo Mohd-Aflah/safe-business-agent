@@ -49,7 +49,7 @@ public class PlannerTests
     [Fact]
     public async Task The_same_request_id_gets_the_first_answer()
     {
-        var (desk, _) = await SayAsync("C-101");
+        var desk = new Desk(new ManualClock(Now), _ => new RulePlanner());
         await desk.SendAsync("C-101", "same", "Refund ₹100 on RB-1001");
         var view = await desk.SendAsync("C-101", "same", "Refund ₹100 on RB-1001");
         Assert.Single(view.Turns);

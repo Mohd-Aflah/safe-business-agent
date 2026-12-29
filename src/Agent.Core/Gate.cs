@@ -57,7 +57,7 @@ public sealed class Gate : IToolDesk
             ToolRequest.ReadPolicy => ("Read the policy", new ToolAnswer(Outcome.Done, _shop.Policy.InWords())),
             ToolRequest.Reply reply => ("Reply", new ToolAnswer(Outcome.Done, reply.Text)),
             ToolRequest.HandToPerson hand => ("Hand to a person", new ToolAnswer(Outcome.Done, hand.Reason)),
-            _ => ("Unreadable call", new ToolAnswer(Outcome.Refused, problem, "valid call")),
+            _ => ("Unreadable call", new ToolAnswer(Outcome.Refused, problem, "unreadable call")),
         };
         _log.Append(Agent(caller), action, Describe(answer));
         return answer;
