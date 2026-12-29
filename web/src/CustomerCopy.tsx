@@ -79,7 +79,7 @@ export function CustomerCopy({ shop, view, choose, send, playModel }: Props) {
       {asModel ? (
         <ModelForm view={view} play={playModel} />
       ) : (
-        <form className="say" onSubmit={submit}>
+        <form className="say" onSubmit={(event) => void submit(event)}>
           <input
             ref={box}
             aria-label="Message to the agent"

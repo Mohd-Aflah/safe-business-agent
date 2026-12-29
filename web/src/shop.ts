@@ -24,8 +24,10 @@ function serverShop(customers: Customer[]): Shop {
   const tokens = new Map<string, Promise<string>>();
   const signIn = async (id: string) => (await call<{ token: string }>('sign-in', { id })).token;
   const as = async <T>(id: string, path: string, body?: unknown) => {
-    if (!tokens.has(id)) tokens.set(id, signIn(id));
-    return call<T>(path, body, await tokens.get(id));
+    const token = tokens.get(id) ?? signIn(id);
+    tokens.set(id, token);
+    token.catch(() => tokens.delete(id));
+    return call<T>(path, body, await token);
   };
   return {
     customers,

@@ -4,7 +4,7 @@ import { time } from './words';
 
 interface Props {
   staff: StaffView;
-  tamper: (number: number, rewriteRest: boolean) => Promise<TamperResult>;
+  tamper: (number: number, rewriteRest: boolean) => Promise<TamperResult | undefined>;
 }
 
 /** The log, newest first. Tampering happens on a copy, so the visitor can always go back to the real one. */
@@ -52,10 +52,10 @@ export function BookCopy({ staff, tamper }: Props) {
       </ol>
       <div className="tamper">
         <p>Cheat with entry {String(chosen).padStart(4, '0')}:</p>
-        <button type="button" onClick={() => change(false)}>
+        <button type="button" onClick={() => void change(false)}>
           Change it
         </button>
-        <button type="button" onClick={() => change(true)}>
+        <button type="button" onClick={() => void change(true)}>
           Change it and redo the hashes
         </button>
         {result && (

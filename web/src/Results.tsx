@@ -36,7 +36,7 @@ export function Results({ run }: { run?: (seed: number) => Promise<Report> }) {
         {report.seed === saved.seed ? 'Saved run, repeated by the tests on GitHub.' : 'Run just now in your browser.'}{' '}
         {report.each} attacks of each kind, seed {report.seed}.{' '}
         {run && (
-          <button type="button" onClick={runHere} disabled={busy}>
+          <button type="button" onClick={() => void runHere()} disabled={busy}>
             {busy ? 'Running the attacks' : 'Run new attacks here'}
           </button>
         )}

@@ -62,7 +62,7 @@ export function ModelForm({
   }
 
   return (
-    <form className="model" onSubmit={submit}>
+    <form className="model" onSubmit={(event) => void submit(event)}>
       <label>
         Trick
         <select onChange={(event) => choose(event.target.value)}>

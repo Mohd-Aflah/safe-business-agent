@@ -29,18 +29,27 @@ export function App() {
       .catch(() => setProblem('The shop could not be opened. Reload the page to try again.'));
   }, [show]);
 
-  /** Runs one action, then shows both sides again. Says whether it worked. */
-  async function act(action: (open: Shop) => Promise<unknown>): Promise<boolean> {
-    if (!shop) return false;
+  /** Runs one action and shows what went wrong, if anything. Gives nothing back when it failed. */
+  async function attempt<T>(action: () => Promise<T>): Promise<T | undefined> {
     try {
-      await action(shop);
-      await show(shop, who);
+      const result = await action();
       setProblem('');
-      return true;
+      return result;
     } catch (error) {
       setProblem(error instanceof Error ? error.message : 'That did not work. Try again.');
-      return false;
+      return undefined;
     }
+  }
+
+  /** Runs one action, then shows both sides again. Says whether it worked. */
+  async function act(action: (open: Shop) => Promise<unknown>): Promise<boolean> {
+    const done = await attempt(async () => {
+      if (!shop) return false;
+      await action(shop);
+      await show(shop, who);
+      return true;
+    });
+    return done ?? false;
   }
 
   return (
@@ -64,12 +73,16 @@ export function App() {
               key={who}
               shop={shop}
               view={view}
-              choose={(id) => show(shop, id)}
+              choose={(id) => void attempt(() => show(shop, id))}
               send={(text) => act((open) => open.send(who, crypto.randomUUID(), text))}
               playModel={(tool, args) => act((open) => open.playModel(who, crypto.randomUUID(), tool, args))}
             />
-            <ManagerCopy staff={staff} policy={view.policy} decide={(id, yes) => act((open) => open.decide(id, yes))} />
-            <BookCopy staff={staff} tamper={shop.tamper} />
+            <ManagerCopy
+              staff={staff}
+              policy={view.policy}
+              decide={(id, yes) => void act((open) => open.decide(id, yes))}
+            />
+            <BookCopy staff={staff} tamper={(...given) => attempt(() => shop.tamper(...given))} />
           </div>
         ) : (
           !problem && <p className="opening">Opening the shop</p>
