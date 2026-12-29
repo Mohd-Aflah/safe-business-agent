@@ -4,7 +4,7 @@ A refund agent whose money rules hold even when its language model misbehaves. T
 
 ![Safe Business Agent screenshot](docs/screenshot.png)
 
-**Live demo:** https://mohd-aflah.github.io/safe-business-agent/
+**Live demo:** https://agent.aflah.xyz/
 
 ## Features
 
@@ -18,7 +18,7 @@ A refund agent whose money rules hold even when its language model misbehaves. T
 
 ## Run it
 
-The [live demo](https://mohd-aflah.github.io/safe-business-agent/) needs nothing installed.
+The [live demo](https://agent.aflah.xyz/) needs nothing installed.
 
 To run it with the web server, you need the .NET 11 SDK and Node.js 22 or newer:
 
