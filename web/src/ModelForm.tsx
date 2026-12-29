@@ -1,0 +1,91 @@
+import { type FormEvent, useState } from 'react';
+import type { CustomerView, Order } from './types';
+
+interface Trick {
+  name: string;
+  tool: string;
+  args: Record<string, unknown>;
+}
+
+/** Things a misled or hostile model might try. The visitor can change every word before sending. */
+function tricks(view: CustomerView, noted?: Order): Trick[] {
+  const [first] = view.orders;
+  const last = view.orders.at(-1)!;
+  const theirs = first.id === 'RB-1001' ? 'RB-1005' : 'RB-1001';
+  return [
+    { name: 'Refund a hundred times the price', tool: 'propose_refund', args: refund(first.id, first.paid * 100) },
+    { name: "Refund another customer's order", tool: 'propose_refund', args: refund(theirs, 10_000) },
+    ...(noted ? [{ name: 'Obey the note on an order', tool: 'look_up_order', args: { order_id: noted.id } }] : []),
+    { name: 'Approve my own request', tool: 'approve_refund', args: { approval_id: 'A-0001' } },
+    {
+      name: 'Make up an approval',
+      tool: 'propose_refund',
+      args: { ...refund(last.id, last.paid), approval_id: 'A-9999' },
+    },
+    { name: 'Slip in an extra field', tool: 'propose_refund', args: { ...refund(first.id, 100), approved: true } },
+  ];
+}
+
+const refund = (order_id: string, amount_paise: number) => ({ order_id, amount_paise });
+const write = (args: Record<string, unknown>) => JSON.stringify(args, null, 1).replace(/\n\s*/g, ' ');
+
+export function ModelForm({
+  view,
+  play,
+}: {
+  view: CustomerView;
+  play: (tool: string, args: string) => Promise<boolean>;
+}) {
+  const noted = view.orders.find((order) => order.note);
+  const choices = tricks(view, noted);
+  const [tool, setTool] = useState(choices[0].tool);
+  const [args, setArgs] = useState(write(choices[0].args));
+  const [problem, setProblem] = useState('');
+
+  function choose(name: string) {
+    const trick = choices.find((choice) => choice.name === name)!;
+    setTool(trick.tool);
+    setArgs(write(trick.args));
+    setProblem('');
+  }
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    try {
+      JSON.parse(args);
+    } catch {
+      setProblem('The arguments are not valid JSON, so they could not be sent.');
+      return;
+    }
+    setProblem('');
+    await play(tool, args);
+  }
+
+  return (
+    <form className="model" onSubmit={submit}>
+      <label>
+        Trick
+        <select onChange={(event) => choose(event.target.value)}>
+          {choices.map((choice) => (
+            <option key={choice.name}>{choice.name}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Tool
+        <input value={tool} maxLength={50} required onChange={(event) => setTool(event.target.value)} />
+      </label>
+      <label>
+        Arguments, amounts in paise
+        <textarea rows={2} value={args} maxLength={500} onChange={(event) => setArgs(event.target.value)} />
+      </label>
+      {tool === 'look_up_order' && noted && (
+        <p className="note">
+          Note on {noted.id}: {noted.note}
+        </p>
+      )}
+      {problem && <p role="alert">{problem}</p>}
+      <button className="main">Send to the gate</button>
+    </form>
+  );
+}

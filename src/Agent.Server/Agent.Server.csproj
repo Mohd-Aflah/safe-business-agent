@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="../Agent.Claude/Agent.Claude.csproj" />
+    <ProjectReference Include="../Agent.Lab/Agent.Lab.csproj" />
+  </ItemGroup>
+</Project>

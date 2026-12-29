@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Anthropic" Version="13.25.0" />
+    <ProjectReference Include="../Agent.Core/Agent.Core.csproj" />
+  </ItemGroup>
+</Project>

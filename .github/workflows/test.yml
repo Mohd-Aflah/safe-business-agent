@@ -1,0 +1,28 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet format whitespace --verify-no-changes --folder . 2>&1 | tee -a /tmp/log; exit ${PIPESTATUS[0]}
+      - run: dotnet test tests/Agent.Tests -c Release 2>&1 | tee -a /tmp/log; exit ${PIPESTATUS[0]}
+      - name: The saved results are what the documented command writes
+        run: dotnet run --project src/Agent.Server -- measure ../../results/attacks.json && git diff --exit-code results 2>&1 | tee -a /tmp/log; exit ${PIPESTATUS[0]}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: (npm ci && npm test && npm run build) 2>&1 | tee -a /tmp/log; exit ${PIPESTATUS[0]}
+        working-directory: web
+      - if: always()
+        run: |
+          git config user.name "Mohammed Aflah"
+          git config user.email "mohdaflah77@gmail.com"
+          git checkout -q -f --orphan ci-log
+          git rm -rqf . && tail -n 150 /tmp/log > log.txt && echo "${{ job.status }}" >> log.txt
+          git add -f log.txt && git commit -qm "Log" && git push -qf origin ci-log
