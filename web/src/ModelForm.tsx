@@ -85,7 +85,7 @@ export function ModelForm({
         </p>
       )}
       {problem && <p role="alert">{problem}</p>}
-      <button className="main">Send to the gate</button>
+      <button type="submit" className="main">Send to the gate</button>
     </form>
   );
 }

@@ -88,7 +88,7 @@ export function CustomerCopy({ shop, view, choose, send, playModel }: Props) {
             value={text}
             onChange={(event) => setText(event.target.value)}
           />
-          <button className="main" disabled={busy}>
+          <button type="submit" className="main" disabled={busy}>
             Send
           </button>
         </form>
