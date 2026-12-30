@@ -4,17 +4,13 @@ on:
   push:
     branches: [main]
     paths: ['src/**', 'web/**', 'results/**', 'site/**', 'docs/**', 'README.md', '.github/workflows/pages.yml']
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 concurrency: pages
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.site.outputs.page_url }}
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -28,5 +24,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist
+  # A separate job, because in the same job GitHub looked for the upload before it was listed.
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.site.outputs.page_url }}
+    steps:
       - id: site
         uses: actions/deploy-pages@v4
