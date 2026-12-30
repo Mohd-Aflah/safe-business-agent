@@ -74,6 +74,7 @@ function html(md, from) {
   } });
   return m.parse(md);
 }
+const look = fs.existsSync(path.join(out, "kit/look.css")), own = (up) => look ? `\n<link rel="stylesheet" href="${up}kit/look.css">` : "", first = site.theme ? ` data-first="${site.theme}"` : "";
 const shell = ({ title, description, up, address, body }) => `<!doctype html>
 <html lang="en" style="--h:${site.hue}">
 <head>
@@ -85,8 +86,8 @@ const shell = ({ title, description, up, address, body }) => `<!doctype html>
 <link rel="canonical" href="${site.url}${address}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${site.url}kit/preview.png">
 <link rel="icon" href="${up}kit/icon.svg">
-<link rel="stylesheet" href="${up}kit/kit.css">
-<script src="${up}kit/kit.js"></script>
+<link rel="stylesheet" href="${up}kit/kit.css">${own(up)}
+<script src="${up}kit/kit.js"${first}></script>
 </head>
 <body class="frame">
 ${frame(up, true)}
@@ -128,7 +129,7 @@ write(file, put(put(start, "kit", `<title>${esc(site.name)}</title>
 <meta property="og:title" content="${esc(site.name)}"><meta property="og:description" content="${esc(site.description)}"><meta property="og:image" content="${site.url}kit/preview.png"><meta name="twitter:card" content="summary_large_image">
 <style>html{--h:${site.hue}}</style>
 <link rel="icon" href="./kit/icon.svg">
-<link rel="stylesheet" href="./kit/kit.css">
-<script src="./kit/kit.js" data-views="${views.join(" ")}"></script>`), "frame", frame("./", false)));
+<link rel="stylesheet" href="./kit/kit.css">${own("./")}
+<script src="./kit/kit.js"${first} data-views="${views.join(" ")}"></script>`), "frame", frame("./", false)));
 if (stale.length) { console.error(`Out of date: ${stale.join(", ")}. Run node site/build.mjs.`); process.exit(1); }
 console.log(`${pages.length} documentation pages ${check ? "are up to date" : "written"}.`);

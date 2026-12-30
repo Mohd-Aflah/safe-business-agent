@@ -4,6 +4,7 @@
   "url": "https://agent.aflah.xyz/",
   "repo": "https://github.com/Mohd-Aflah/safe-business-agent",
   "hue": 262,
+  "theme": "light",
   "note": "The shop, its customers and the payments are invented. No money moves and no language model is called here.",
   "packages": "web",
   "out": "web/public",

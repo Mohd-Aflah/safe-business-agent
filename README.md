@@ -123,7 +123,7 @@ The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATIO
 
 ## Credits
 
-- Typeface [Public Sans](https://github.com/uswds/public-sans), SIL Open Font Licence, and icons from [Phosphor](https://phosphoricons.com), MIT
+- Typefaces: see `web/public/kit/FONTS.md`. Icons: [Phosphor](https://phosphoricons.com), MIT Licence
 - [Anthropic C# SDK](https://github.com/anthropics/anthropic-sdk-csharp), [ASP.NET Core](https://github.com/dotnet/aspnetcore), [xUnit](https://xunit.net) and [React](https://react.dev)
 - The shop, customers, orders and amounts are invented
 

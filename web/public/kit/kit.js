@@ -3,9 +3,9 @@
 (() => {
   const root = document.documentElement;
   const read = () => { try { return localStorage.getItem("theme"); } catch { return null; } };
-  const system = matchMedia("(prefers-color-scheme: dark)");
+  const system = matchMedia("(prefers-color-scheme: dark)"), first = document.currentScript.dataset.first; // the theme this site opens with
   const paint = () => {
-    root.dataset.theme = read() ?? (system.matches ? "dark" : "light");
+    root.dataset.theme = read() ?? first ?? (system.matches ? "dark" : "light");
     for (const b of document.querySelectorAll("[data-theme-switch]")) b.textContent = root.dataset.theme === "dark" ? "Light theme" : "Dark theme";
     dispatchEvent(new Event("themechange"));
   };
