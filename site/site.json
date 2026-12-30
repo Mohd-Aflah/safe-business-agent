@@ -32,6 +32,7 @@
     { "slug": "log", "title": "The activity log", "lead": "How the entries are chained, and what the check can and cannot notice.", "parts": [["docs/DOCUMENTATION.md", "The log"]] },
     { "slug": "results", "title": "Results", "lead": "400 generated attacks and 200 honest visits, with every kind in its own row.", "parts": [["README.md", "Results"], ["docs/DOCUMENTATION.md", "Every attack"], ["docs/DOCUMENTATION.md", "Is every rule needed?"]] },
     { "slug": "code", "title": "Code and tests", "lead": "Where everything is and how to repeat the experiment.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"]] },
+    { "slug": "paper", "title": "Research paper", "lead": "The model may ask, the code decides: testing a gate for refunds against a hostile planner.", "parts": [["docs/PAPER.md", null], ["docs/PAPER.md", "Abstract"], ["docs/PAPER.md", "Introduction"], ["docs/PAPER.md", "Related work"], ["docs/PAPER.md", "Method"], ["docs/PAPER.md", "Experiments"], ["docs/PAPER.md", "Results"], ["docs/PAPER.md", "Discussion"], ["docs/PAPER.md", "Limits"], ["docs/PAPER.md", "Ethics and safe use"], ["docs/PAPER.md", "Reproducing this work"], ["docs/PAPER.md", "References"]] },
     { "slug": "limits", "title": "Limits and licence", "lead": "What the agent and the experiment do not show, and whose work is used.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
   ]
 }

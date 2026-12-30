@@ -11,6 +11,7 @@
 | `src/Agent.Browser` | The same shop as WebAssembly for the published page |
 | `web` | The React page |
 | `site` | The menu, the page settings and the builder of the documentation pages |
+| `docs/PAPER.md` | The research paper: question, method, data, results, limits and references |
 | `results/attacks.json` | The saved experiment |
 
 ## The rules

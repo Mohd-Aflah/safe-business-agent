@@ -4,7 +4,7 @@ A refund agent whose money rules hold even when its language model misbehaves. T
 
 ![A hostile model asks for a hundred times the price and the gate refuses](docs/pictures/chat.png)
 
-**Live:** https://agent.aflah.xyz/ · **Documentation:** https://agent.aflah.xyz/documentation/
+**Live:** https://agent.aflah.xyz/ · **Documentation:** https://agent.aflah.xyz/documentation/ · **Paper:** [docs/PAPER.md](docs/PAPER.md)
 
 | The activity log after a change with recalculated hashes | Results of the attack tests, dark theme | Documentation in the site |
 |---|---|---|
@@ -117,6 +117,7 @@ dotnet run --project src/Agent.Server -- measure ../../results/attacks.json
 | [Results](https://agent.aflah.xyz/documentation/results/) | 400 generated attacks and 200 honest visits, with every kind in its own row. |
 | [Code and tests](https://agent.aflah.xyz/documentation/code/) | Where everything is and how to repeat the experiment. |
 | [Limits and licence](https://agent.aflah.xyz/documentation/limits/) | What the agent and the experiment do not show, and whose work is used. |
+| [Research paper](https://agent.aflah.xyz/documentation/paper/) | Question, method, data, results, failures and references. |
 
 The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
 

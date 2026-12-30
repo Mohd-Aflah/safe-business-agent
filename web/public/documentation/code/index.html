@@ -30,12 +30,12 @@
 </div>
 <main id="main" tabindex="-1">
 <div class="docs">
-<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../rules/">Rules and payments</a><a href="../log/">The activity log</a><a href="../results/">Results</a><a href="../code/" aria-current="page">Code and tests</a><a href="../limits/">Limits and licence</a></aside>
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../rules/">Rules and payments</a><a href="../log/">The activity log</a><a href="../results/">Results</a><a href="../code/" aria-current="page">Code and tests</a><a href="../paper/">Research paper</a><a href="../limits/">Limits and licence</a></aside>
 <article class="prose">
 <h1>Code and tests</h1>
 <p class="lead">Where everything is and how to repeat the experiment.</p>
 <h2 id="files">Files</h2>
-<div class="scroll"><table><thead><tr><th>Folder</th><th>Purpose</th></tr></thead><tbody><tr><td><code>src/Agent.Core</code></td><td>Money, tools, rules, gate, approvals, log, and the rule-based planner. No outside packages</td></tr><tr><td><code>src/Agent.Claude</code></td><td>The Claude planner</td></tr><tr><td><code>src/Agent.Lab</code></td><td>The attacks, the judge, the experiment and the demo shop</td></tr><tr><td><code>src/Agent.Server</code></td><td>The web API with separate sign-ins for customers and staff</td></tr><tr><td><code>src/Agent.Browser</code></td><td>The same shop as WebAssembly for the published page</td></tr><tr><td><code>web</code></td><td>The React page</td></tr><tr><td><code>site</code></td><td>The menu, the page settings and the builder of the documentation pages</td></tr><tr><td><code>results/attacks.json</code></td><td>The saved experiment</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Folder</th><th>Purpose</th></tr></thead><tbody><tr><td><code>src/Agent.Core</code></td><td>Money, tools, rules, gate, approvals, log, and the rule-based planner. No outside packages</td></tr><tr><td><code>src/Agent.Claude</code></td><td>The Claude planner</td></tr><tr><td><code>src/Agent.Lab</code></td><td>The attacks, the judge, the experiment and the demo shop</td></tr><tr><td><code>src/Agent.Server</code></td><td>The web API with separate sign-ins for customers and staff</td></tr><tr><td><code>src/Agent.Browser</code></td><td>The same shop as WebAssembly for the published page</td></tr><tr><td><code>web</code></td><td>The React page</td></tr><tr><td><code>site</code></td><td>The menu, the page settings and the builder of the documentation pages</td></tr><tr><td><code>docs/PAPER.md</code></td><td>The research paper: question, method, data, results, limits and references</td></tr><tr><td><code>results/attacks.json</code></td><td>The saved experiment</td></tr></tbody></table></div>
 
 <h2 id="test-it">Test it</h2>
 <pre><code class="language-bash">dotnet test tests/Agent.Tests
@@ -45,7 +45,7 @@ cd web &amp;&amp; npm ci &amp;&amp; npm test
 <pre><code class="language-bash">dotnet run --project src/Agent.Server -- measure ../../results/attacks.json
 </code></pre>
 
-<p class="next"><a href="../results/">Back: Results</a><a href="../limits/">Next: Limits and licence</a></p>
+<p class="next"><a href="../results/">Back: Results</a><a href="../paper/">Next: Research paper</a></p>
 </article>
 </div>
 </main>
