@@ -2,9 +2,13 @@
 
 A refund agent whose money rules hold even when its language model misbehaves. The model can only ask. Ordinary C# code checks every request against the shop's own records, a manager signs the large ones, and a chained log shows what happened.
 
-![Safe Business Agent screenshot](docs/screenshot.png)
+![A hostile model asks for a hundred times the price and the gate refuses](docs/pictures/chat.png)
 
-**Live demo:** https://agent.aflah.xyz/
+**Live:** https://agent.aflah.xyz/ · **Documentation:** https://agent.aflah.xyz/documentation/
+
+| The activity log after a change with recalculated hashes | Results of the attack tests, dark theme | Documentation in the site |
+|---|---|---|
+| ![The activity log after a change with recalculated hashes](docs/pictures/log.png) | ![Results of the attack tests, dark theme](docs/pictures/results-dark.png) | ![Documentation in the site](docs/pictures/documentation.png) |
 
 ## Features
 
@@ -80,14 +84,14 @@ dotnet run --project src/Agent.Server -- measure ../../results/attacks.json
 
 ## How it works
 
+![Architecture of Safe Business Agent](docs/architecture.svg)
+
 1. A planner reads the conversation and asks for tool calls: look up an order, read the policy, propose a refund, reply, or hand over to a person.
 2. The gate reads each call strictly. Unknown tools, extra fields and amounts that are not whole paise are refused.
 3. For a refund, one lock covers both checking the rules and reserving the amount. The customer comes from the sign-in, never from the planner.
 4. If the total without a manager would pass ₹2,000, the gate files a request. Only a signed-in manager can decide on it. There is no tool for that.
 5. The payment system is asked outside the lock, with the refund number as its key. An unclear answer keeps the amount reserved, and a retry uses the same number.
 6. Every decision goes in the log.
-
-More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 
 ## Limits
 
@@ -102,10 +106,24 @@ More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 - A browser runs one thing at a time, so parallel attacks in the demo take turns. The tests on GitHub use real threads
 - The default Claude model, Claude Opus 5.6, needs 30-day data retention on the API account
 
+## Documentation
+
+| Page | What it answers |
+|---|---|
+| [Overview](https://agent.aflah.xyz/documentation/overview/) | What the agent does, who decides about the money and how one request is handled. |
+| [Run it](https://agent.aflah.xyz/documentation/run/) | Start the server on your own computer, with or without a real language model. |
+| [Rules and payments](https://agent.aflah.xyz/documentation/rules/) | Every rule a refund has to pass, and what happens when a payment goes wrong. |
+| [The activity log](https://agent.aflah.xyz/documentation/log/) | How the entries are chained, and what the check can and cannot notice. |
+| [Results](https://agent.aflah.xyz/documentation/results/) | 400 generated attacks and 200 honest visits, with every kind in its own row. |
+| [Code and tests](https://agent.aflah.xyz/documentation/code/) | Where everything is and how to repeat the experiment. |
+| [Limits and licence](https://agent.aflah.xyz/documentation/limits/) | What the agent and the experiment do not show, and whose work is used. |
+
+The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
+
 ## Credits
 
+- Typeface [Public Sans](https://github.com/uswds/public-sans), SIL Open Font Licence, and icons from [Phosphor](https://phosphoricons.com), MIT
 - [Anthropic C# SDK](https://github.com/anthropics/anthropic-sdk-csharp), [ASP.NET Core](https://github.com/dotnet/aspnetcore), [xUnit](https://xunit.net) and [React](https://react.dev)
-- Typefaces: Besley and Archivo, SIL Open Font Licence
 - The shop, customers, orders and amounts are invented
 
 ## Support

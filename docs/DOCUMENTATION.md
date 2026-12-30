@@ -10,6 +10,7 @@
 | `src/Agent.Server` | The web API with separate sign-ins for customers and staff |
 | `src/Agent.Browser` | The same shop as WebAssembly for the published page |
 | `web` | The React page |
+| `site` | The menu, the page settings and the builder of the documentation pages |
 | `results/attacks.json` | The saved experiment |
 
 ## The rules

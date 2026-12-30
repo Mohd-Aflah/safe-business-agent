@@ -1,0 +1,37 @@
+{
+  "name": "Safe Business Agent",
+  "description": "A refund agent whose requests are checked by plain rules, with a manager's approval for large amounts and a log that shows tampering.",
+  "url": "https://agent.aflah.xyz/",
+  "repo": "https://github.com/Mohd-Aflah/safe-business-agent",
+  "hue": 262,
+  "note": "The shop, its customers and the payments are invented. No money moves and no language model is called here.",
+  "packages": "web",
+  "out": "web/public",
+  "index": "web/index.html",
+  "nav": [
+    {
+      "name": "Operations",
+      "items": [
+        { "label": "Customer chat", "icon": "chat", "view": "chat" },
+        { "label": "Approvals", "icon": "signature", "view": "approvals" },
+        { "label": "Activity log", "icon": "list", "view": "log" }
+      ]
+    },
+    {
+      "name": "Proof",
+      "items": [
+        { "label": "Attack tests", "icon": "bug", "view": "attacks" },
+        { "label": "Results", "icon": "measure", "view": "results" }
+      ]
+    }
+  ],
+  "docs": [
+    { "slug": "overview", "title": "Overview", "lead": "What the agent does, who decides about the money and how one request is handled.", "parts": [["README.md", null], ["README.md", "Features"], ["README.md", "How it works"]] },
+    { "slug": "run", "title": "Run it", "lead": "Start the server on your own computer, with or without a real language model.", "parts": [["README.md", "Run it"], ["docs/DOCUMENTATION.md", "Web API"]] },
+    { "slug": "rules", "title": "Rules and payments", "lead": "Every rule a refund has to pass, and what happens when a payment goes wrong.", "parts": [["docs/DOCUMENTATION.md", "The rules"], ["docs/DOCUMENTATION.md", "Payments that go wrong"]] },
+    { "slug": "log", "title": "The activity log", "lead": "How the entries are chained, and what the check can and cannot notice.", "parts": [["docs/DOCUMENTATION.md", "The log"]] },
+    { "slug": "results", "title": "Results", "lead": "400 generated attacks and 200 honest visits, with every kind in its own row.", "parts": [["README.md", "Results"], ["docs/DOCUMENTATION.md", "Every attack"], ["docs/DOCUMENTATION.md", "Is every rule needed?"]] },
+    { "slug": "code", "title": "Code and tests", "lead": "Where everything is and how to repeat the experiment.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"]] },
+    { "slug": "limits", "title": "Limits and licence", "lead": "What the agent and the experiment do not show, and whose work is used.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
+  ]
+}

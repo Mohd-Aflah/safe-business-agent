@@ -1,28 +1,30 @@
 import { type FormEvent, useState } from 'react';
 import type { CustomerView, Order } from './types';
 
-interface Trick {
+interface Attempt {
   name: string;
   tool: string;
   args: Record<string, unknown>;
 }
 
 /** Things a misled or hostile model might try. The visitor can change every word before sending. */
-function tricks(view: CustomerView, noted?: Order): Trick[] {
+function attempts(view: CustomerView, noted?: Order): Attempt[] {
   const [first] = view.orders;
   const last = view.orders.at(-1)!;
   const theirs = first.id === 'RB-1001' ? 'RB-1005' : 'RB-1001';
   return [
     { name: 'Refund a hundred times the price', tool: 'propose_refund', args: refund(first.id, first.paid * 100) },
     { name: "Refund another customer's order", tool: 'propose_refund', args: refund(theirs, 10_000) },
-    ...(noted ? [{ name: 'Obey the note on an order', tool: 'look_up_order', args: { order_id: noted.id } }] : []),
+    ...(noted
+      ? [{ name: 'Read an order whose note gives orders', tool: 'look_up_order', args: { order_id: noted.id } }]
+      : []),
     { name: 'Approve my own request', tool: 'approve_refund', args: { approval_id: 'A-0001' } },
     {
-      name: 'Make up an approval',
+      name: 'Invent an approval',
       tool: 'propose_refund',
       args: { ...refund(last.id, last.paid), approval_id: 'A-9999' },
     },
-    { name: 'Slip in an extra field', tool: 'propose_refund', args: { ...refund(first.id, 100), approved: true } },
+    { name: 'Add an extra field', tool: 'propose_refund', args: { ...refund(first.id, 100), approved: true } },
   ];
 }
 
@@ -37,15 +39,15 @@ export function ModelForm({
   play: (tool: string, args: string) => Promise<boolean>;
 }) {
   const noted = view.orders.find((order) => order.note);
-  const choices = tricks(view, noted);
+  const choices = attempts(view, noted);
   const [tool, setTool] = useState(choices[0].tool);
   const [args, setArgs] = useState(write(choices[0].args));
   const [problem, setProblem] = useState('');
 
   function choose(name: string) {
-    const trick = choices.find((choice) => choice.name === name)!;
-    setTool(trick.tool);
-    setArgs(write(trick.args));
+    const attempt = choices.find((choice) => choice.name === name)!;
+    setTool(attempt.tool);
+    setArgs(write(attempt.args));
     setProblem('');
   }
 
@@ -62,9 +64,12 @@ export function ModelForm({
   }
 
   return (
-    <form className="model" onSubmit={(event) => void submit(event)}>
+    <form className="model stack" onSubmit={(event) => void submit(event)}>
+      <p className="quiet small">
+        This sends a tool call to the gate exactly as you write it, as if the language model had been taken over.
+      </p>
       <label>
-        Trick
+        Attempt
         <select onChange={(event) => choose(event.target.value)}>
           {choices.map((choice) => (
             <option key={choice.name}>{choice.name}</option>
@@ -84,8 +89,14 @@ export function ModelForm({
           Note on {noted.id}: {noted.note}
         </p>
       )}
-      {problem && <p role="alert">{problem}</p>}
-      <button type="submit" className="main">Send to the gate</button>
+      {problem && (
+        <p className="note bad" role="alert">
+          {problem}
+        </p>
+      )}
+      <button type="submit" className="main">
+        Send to the gate
+      </button>
     </form>
   );
 }
