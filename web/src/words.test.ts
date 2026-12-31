@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { Outcome, Step } from './types';
-import { answered, asked, lastDay, percent, rupees } from './words';
+import { answered, asked, day, lastDay, percent, range, rupees } from './words';
 
 const step = (tool: string, args: Record<string, unknown>, outcome: Outcome = 'Done', rule: string | null = null) =>
   ({ call: { id: '1', tool, arguments: args }, answer: { outcome, message: '', rule } }) as Step;
@@ -35,4 +35,20 @@ test('percentages drop an empty decimal', () => {
   expect(percent(0)).toBe('0%');
   expect(percent(0.0095)).toBe('0.95%');
   expect(percent(0.0801)).toBe('8%');
+});
+
+test('a day is the day in India', () => {
+  expect(day('2026-03-10T18:29:59Z')).toBe('10 March');
+  expect(day('2026-03-10T18:30:00Z')).toBe('11 March');
+});
+
+test('every tool reads in the words of the shop', () => {
+  expect(asked(step('look_up_order', { order_id: 'RB-1001' }))).toBe('Look up RB-1001');
+  expect(asked(step('read_policy', {}))).toBe('Read the policy');
+  expect(asked(step('hand_to_person', { reason: 'asked' }))).toBe('Hand over to a person');
+  expect(answered(step('look_up_order', {}))).toBe('Done');
+});
+
+test('a range names both ends', () => {
+  expect(range({ count: 0, total: 400, low: 0, high: 0.0095 })).toBe('95% range 0% to 0.95%');
 });
