@@ -23,6 +23,7 @@ public class MoneyTests
     [InlineData("1e5")]
     [InlineData("")]
     [InlineData("1234567890")]
+    [InlineData("100\n")]
     public void Unclear_amounts_are_not_guessed(string text) => Assert.False(Money.TryParse(text, out _));
 
     [Theory]

@@ -14,6 +14,10 @@ No version has been released yet. The earlier entries are taken from the commits
 - Page tests for the day in India, the wording of each tool and the 95% range
 - `CHANGELOG.md`, `CONTRIBUTING.md` and `SECURITY.md`
 
+### Fixed
+
+- An amount followed by a line break is no longer read as an amount
+
 ## 2026-12-31
 
 ### Added

@@ -49,7 +49,7 @@ public readonly partial record struct Money(long Paise) : IComparable<Money>
         return $"{(Paise < 0 ? "-" : "")}₹{rupees}.{digits[^2..]}";
     }
 
-    [GeneratedRegex(@"^([0-9]{1,9})(?:\.([0-9]{1,2}))?$")]
+    [GeneratedRegex(@"\A([0-9]{1,9})(?:\.([0-9]{1,2}))?\z")]
     private static partial Regex Written();
 }
 
