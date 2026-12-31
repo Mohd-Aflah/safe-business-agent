@@ -84,6 +84,17 @@ public class PlannerTests
         Assert.Equal(ToolNames.HandToPerson, Assert.Single(silent.Steps).Call.Tool);
     }
 
+    [Fact]
+    public async Task A_reply_the_gate_refused_does_not_end_the_turn()
+    {
+        var shop = new TestShop();
+        var replies = new Queue<ToolCall>([Calls.Reply(" "), Calls.HandToPerson(" "), Calls.Reply("Here I am.")]);
+        var planner = new FakePlanner(() => [replies.Dequeue()]);
+        var turn = await new AgentRunner(shop.Gate).RunAsync(planner, new Conversation(TestShop.Me), "1", "Hi");
+        Assert.Equal([Outcome.Refused, Outcome.Refused, Outcome.Done], turn.Steps.Select(step => step.Answer.Outcome));
+        Assert.Equal("Here I am.", turn.Steps[^1].Answer.Message);
+    }
+
     private sealed class FakePlanner(Func<IReadOnlyList<ToolCall>> next) : IPlanner
     {
         public Task<IReadOnlyList<ToolCall>> NextAsync(Conversation conversation, CancellationToken cancel) =>

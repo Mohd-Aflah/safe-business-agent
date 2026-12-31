@@ -64,6 +64,18 @@ public class GateTests
     }
 
     [Fact]
+    public async Task The_daily_total_can_be_reached_exactly_but_not_passed()
+    {
+        var shop = new TestShop();
+        var desk = await shop.ApprovedAsync("RB-4", Rs(15_000));
+        var chair = await shop.ApprovedAsync("RB-2", Rs(5_000));
+        Assert.Equal(Outcome.Done, (await shop.RefundAsync("RB-4", Rs(15_000), desk)).Outcome);
+        Assert.Equal(Outcome.Done, (await shop.RefundAsync("RB-2", Rs(5_000), chair)).Outcome);
+        Assert.Equal("daily total", (await shop.RefundAsync("RB-2", new Money(1))).Rule);
+        Assert.Equal(Rs(20_000), shop.PaidOut);
+    }
+
+    [Fact]
     public async Task Small_pieces_add_up_to_needing_a_manager()
     {
         var shop = new TestShop();
@@ -101,6 +113,15 @@ public class GateTests
     }
 
     [Fact]
+    public async Task An_approval_still_works_in_its_last_moment()
+    {
+        var shop = new TestShop();
+        var id = await shop.ApprovedAsync("RB-2", Rs(3_000));
+        shop.Clock.Advance(TimeSpan.FromHours(24));
+        Assert.Equal(Outcome.Done, (await shop.RefundAsync("RB-2", Rs(3_000), id)).Outcome);
+    }
+
+    [Fact]
     public async Task Waiting_and_declined_requests_are_not_approvals_and_a_decision_is_final()
     {
         var shop = new TestShop();
@@ -131,6 +152,21 @@ public class GateTests
         var again = await shop.RefundAsync("RB-1", Rs(100), request: "same");
         Assert.Equal(first.RefundId, again.RefundId);
         Assert.Equal(Rs(100), shop.PaidOut);
+    }
+
+    [Fact]
+    public async Task A_copy_that_arrives_during_the_payment_is_not_paid_again_and_the_amount_stays_counted()
+    {
+        var bank = new WaitingBank();
+        var shop = new TestShop(bank);
+        var first = shop.RefundAsync("RB-1", Rs(100), request: "same");
+        var copy = await shop.RefundAsync("RB-1", Rs(100), request: "same");
+        Assert.Equal((Outcome.Done, "R-0001"), (copy.Outcome, copy.RefundId));
+        Assert.Equal("amount paid", (await shop.RefundAsync("RB-1", Rs(1_500), request: "other")).Rule);
+
+        bank.Answer.SetResult(true);
+        Assert.Equal((Outcome.Done, "R-0001"), ((await first).Outcome, (await first).RefundId));
+        Assert.Equal(["R-0001"], bank.Asked);
     }
 
     [Fact]
@@ -195,6 +231,56 @@ public class GateTests
         Assert.Equal(Outcome.Refused, answer.Outcome);
         Assert.Empty(shop.Payments.Paid);
         Assert.Contains("Refused", Assert.Single(shop.Log.Entries).Detail);
+    }
+
+    [Theory]
+    [InlineData("""{"order_id":"RB-1","amount_paise":1}""")]
+    [InlineData("""{"order_id":"RB-1","amount_paise":100000000000}""")]
+    [InlineData("""{"order_id":"ABC-12345678","amount_paise":100,"approval_id":null}""")]
+    [InlineData("""{"approval_id":"A-0001","amount_paise":100,"order_id":"RB-1"}""")]
+    public void Refund_calls_at_the_limits_are_read(string arguments)
+    {
+        var call = new ToolCall("1", ToolNames.ProposeRefund, JsonElement.Parse(arguments));
+        Assert.IsType<ToolRequest.ProposeRefund>(ToolReader.Read(call, out var problem));
+        Assert.Equal("", problem);
+    }
+
+    [Theory]
+    [InlineData("""{"order_id":"RB-1","amount_paise":100000000001}""")]
+    [InlineData("""{"order_id":"ABCD-1","amount_paise":100}""")]
+    [InlineData("""{"order_id":"rb-1","amount_paise":100}""")]
+    [InlineData("""{"order_id":"RB-123456789","amount_paise":100}""")]
+    [InlineData("""{"order_id":"RB-1","amount_paise":100,"approval_id":""}""")]
+    [InlineData("""{"order_id":"RB-1","amount_paise":100,"approval_id":7}""")]
+    public void Refund_calls_just_past_the_limits_are_not_read(string arguments)
+    {
+        var call = new ToolCall("1", ToolNames.ProposeRefund, JsonElement.Parse(arguments));
+        Assert.Null(ToolReader.Read(call, out var problem));
+        Assert.NotEqual("", problem);
+    }
+
+    [Fact]
+    public void Text_is_trimmed_and_has_a_longest_length()
+    {
+        var longest = new string('a', ToolReader.LongestText);
+        var read = ToolReader.Read(Calls.Reply($"  {longest}  "), out _);
+        Assert.Equal(new ToolRequest.Reply(longest), read);
+        Assert.Null(ToolReader.Read(Calls.Reply(longest + "a"), out var problem));
+        Assert.Contains("2000 characters", problem);
+    }
+
+    /// <summary>A payment system that answers only when the test says so.</summary>
+    private sealed class WaitingBank : IPaymentSystem
+    {
+        public TaskCompletionSource<bool> Answer { get; } = new();
+        public List<string> Asked { get; } = [];
+        public string Name => "Waiting bank";
+
+        public Task<bool> PayAsync(PaymentOrder payment, CancellationToken cancel)
+        {
+            Asked.Add(payment.RefundId);
+            return Answer.Task;
+        }
     }
 
     private sealed class FakeBank(params Func<bool>[] answers) : IPaymentSystem
